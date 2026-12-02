@@ -3,7 +3,7 @@
   "mode": "dark",
   "terminal": {
     "foreground": "#E8E8EE",
-    "background": "#0F0F12",
+    "background": "#1C1C1F",
     "cursor": "#669DF6",
     "black": "#2A2A33",
     "red": "#E5534B",

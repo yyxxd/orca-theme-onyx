@@ -43,7 +43,7 @@
     "--tab-active": "#1C1C22",
     "--tab-active-foreground": "#E8E8EE",
     "--tab-active-indicator": "#669DF6",
-    "--tab-inactive": "#111114",
+    "--tab-inactive": "#14141A",
     "--tab-inactive-foreground": "#9A9AA5",
     "--chat-user-message": "rgba(255, 255, 255, 0.052)",
     "--chat-bold-foreground": "#F4F4F8",

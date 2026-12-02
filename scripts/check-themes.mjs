@@ -578,6 +578,16 @@ function checkThemeFile(path) {
     checkStep(label, '--background', '--sidebar', 6, 18, resolve);
   }
 
+  // Inactive tabs are painted on the tab bar, so they share its color — both bases do it. One
+  // shade for the whole strip lets the active tab and its indicator do the talking; an inactive
+  // tab darker than the bar reads as a second, smaller bar cut out of the first, the same dark
+  // block the toolbar blend would show if the page and editor drifted apart.
+  const tabBar = resolve('--tab-bar');
+  const tabInactive = resolve('--tab-inactive');
+  const inactiveOnBar = sameColor(tabInactive, tabBar);
+  record(inactiveOnBar, `${label}: inactive tabs on the tab bar`,
+    `--tab-inactive ${toHex(tabInactive)} vs --tab-bar ${toHex(tabBar)}`);
+
   const tokenColors = theme.tokenColors;
   if (tokenColors !== undefined) {
     if (!Array.isArray(tokenColors) || tokenColors.length < 12 || tokenColors.length > 16) {

@@ -63,6 +63,18 @@ same name.
 - Syntax highlighting ships as two sets, one per mode: the two dark themes share
   one and the two light themes share the other.
 
+## Development
+
+Onyx is a data-only plugin: `orca-plugin.json`, `themes/*.json` and
+`terminal/*.json`, with no build step.
+
+For local debugging, run `orca plugin dev load .` and edits take effect
+immediately; before committing, run `orca plugin validate .` and
+`node scripts/check-themes.mjs`.
+
+To change colors, edit `themes/*.json`. A new palette also needs a matching
+`terminal/*.json`, otherwise **Match terminal** falls out of sync.
+
 ## License and credits
 
 Onyx is released under GPL-3.0-only — see [LICENSE](LICENSE) and

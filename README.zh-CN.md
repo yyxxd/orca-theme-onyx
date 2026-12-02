@@ -54,6 +54,14 @@
 - 圆角、阴影、模糊、动效和字体不在主题格式范围内，保持 Orca 原本的样式。
 - 代码高亮按深/浅各一套：两套深色主题共用一套，两套浅色主题共用另一套。
 
+## 开发
+
+Onyx 是纯数据插件：`orca-plugin.json`、`themes/*.json` 和 `terminal/*.json`，没有构建步骤。
+
+本地调试运行 `orca plugin dev load .`，改动即时生效；提交前跑 `orca plugin validate .` 和 `node scripts/check-themes.mjs`。
+
+改配色只需编辑 `themes/*.json`；新增配色记得同时加同名 `terminal/*.json`，否则「匹配终端」会不同步。
+
 ## 许可与署名
 
 Onyx 以 GPL-3.0-only 发布，详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。色值来自 RMvdesi 的 Obsidian Prism 1.0.8-beta.5（<https://github.com/RMvdesi/obsidian-prism>，GPL-3.0），只取了配色数值，没有复制该项目代码。Onyx 与 Obsidian Prism 及 Orca 官方均无隶属关系。

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "mode": "dark",
   "terminal": {
-    "foreground": "#F2EFE9",
-    "background": "#141413",
+    "foreground": "#EDE9E2",
+    "background": "#171614",
     "cursor": "#D97757",
     "black": "#2C2925",
     "red": "#E5534B",

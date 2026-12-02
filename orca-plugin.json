@@ -32,6 +32,28 @@
         "title": "Onyx Alabaster",
         "path": "themes/alabaster-light.json"
       }
+    ],
+    "terminalThemes": [
+      {
+        "id": "obsidian-dark",
+        "title": "Onyx Obsidian",
+        "path": "terminal/obsidian-dark.json"
+      },
+      {
+        "id": "ember-dark",
+        "title": "Onyx Ember",
+        "path": "terminal/ember-dark.json"
+      },
+      {
+        "id": "crystal-light",
+        "title": "Onyx Crystal",
+        "path": "terminal/crystal-light.json"
+      },
+      {
+        "id": "alabaster-light",
+        "title": "Onyx Alabaster",
+        "path": "terminal/alabaster-light.json"
+      }
     ]
   },
   "capabilities": []

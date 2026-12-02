@@ -9,7 +9,7 @@ The colors are an unofficial port of Obsidian Prism's palette values.
 
 ## Themes
 
-### Onyx Obsidian · 深空黑曜
+### Onyx Obsidian
 
 ![Onyx Obsidian](assets/screenshots/obsidian-dark.png)
 
@@ -17,7 +17,7 @@ Cool near-black, easy on the eyes through long reading sessions.
 
 Canvas `#111114` · Sidebar `#17171B` · Accent `#669DF6`
 
-### Onyx Ember · 暖炭玄岩
+### Onyx Ember
 
 ![Onyx Ember](assets/screenshots/ember-dark.png)
 
@@ -25,7 +25,7 @@ Warm charcoal with a terracotta accent — a lamp-lit page rather than a blue sc
 
 Canvas `#191917` · Sidebar `#1F1E1B` · Accent `#D97757`
 
-### Onyx Crystal · 白昼冷晶
+### Onyx Crystal
 
 ![Onyx Crystal](assets/screenshots/crystal-light.png)
 
@@ -33,7 +33,7 @@ Cool white with a saturated blue accent, crisp and bright.
 
 Canvas `#F7F9FC` · Sidebar `#E8EEF6` · Accent `#2563EB`
 
-### Onyx Alabaster · 暖白画册
+### Onyx Alabaster
 
 ![Onyx Alabaster](assets/screenshots/alabaster-light.png)
 

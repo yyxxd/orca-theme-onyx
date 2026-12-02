@@ -71,8 +71,12 @@ const TOKEN_COLOR_FONT_STYLE = /^(?:(?:italic|bold|underline|strikethrough)(?: (
 const MAX_THEME_BYTES = 16 * 1024;
 const MIN_TOKEN_COLOR_CONTRAST = 3;
 // ANSI colors have to be legible on the terminal background; black is a near-background shade
-// by design, so it only has to stay distinguishable.
-const ANSI_MIN_CONTRAST = { black: 1.2, brightBlack: 1.5 };
+// by design, so it only has to stay distinguishable. Its floor is 1.05 rather than a rounder
+// number because terminal palettes keep ANSI black deliberately close to the background (Dracula
+// and One Dark both do) to paint dimmed, near-hidden text; the old 1.2 was a local guess and it
+// pushed the palette away from the upstream colors as soon as the surface matched the chat
+// canvas. brightBlack and the other 14 slots keep the floors they had.
+const ANSI_MIN_CONTRAST = { black: 1.05, brightBlack: 1.5 };
 
 // Orca's derived tokens: what it fills in when a theme leaves one out. Kept here so the
 // contrast of an omitted token is still checked against the color the app will paint.
@@ -261,6 +265,22 @@ function hslToRgb(hue, saturation, lightness) {
 }
 
 const clampChannel = (value) => Math.min(255, Math.max(0, value));
+const CHANNELS = ['r', 'g', 'b'];
+
+/** Prints a parsed color as uppercase hex, for messages. */
+function toHex(color) {
+  if (!color) {
+    return 'none';
+  }
+  const pairs = CHANNELS.map((channel) => Math.round(clampChannel(color[channel])).toString(16).padStart(2, '0'));
+  return `#${pairs.join('')}`.toUpperCase();
+}
+
+/** Two colors are the same when no channel is more than `tolerance` steps apart. */
+function sameColor(first, second, tolerance = 0) {
+  return Boolean(first) && Boolean(second)
+    && CHANNELS.every((channel) => Math.abs(first[channel] - second[channel]) <= tolerance);
+}
 
 /** Paints `top` over `bottom`, the way a semi-transparent wash ends up on screen. */
 function over(top, bottom) {
@@ -465,6 +485,20 @@ function checkThemeFile(path) {
       `${ratio.toFixed(2)}:1 (needs ${min}:1)`);
   }
 
+  // Orca paints the chat canvas as color-mix(in srgb, --foreground 5%, --background) on dark
+  // themes and leaves it at --background on light ones, so the chat reads a touch lighter than
+  // the page. The editor and the terminal have to land on that same shade: once --editor-surface
+  // is darker than the canvas, code and shell stay pure black beside a softly lit chat and the
+  // window looks like two themes at once. A dark theme is allowed one 8-bit step of rounding.
+  const editorSurface = resolve('--editor-surface');
+  const chatCanvas = resolve('--chat-canvas');
+  const aligned = sameColor(editorSurface, chatCanvas, theme.base === 'dark' ? 1 : 0);
+  record(aligned, `${label}: editor surface on the chat canvas`, aligned
+    ? `--editor-surface ${toHex(editorSurface)} is the canvas Orca paints (${toHex(chatCanvas)})`
+    : `--editor-surface ${toHex(editorSurface)} is not the chat canvas ${toHex(chatCanvas)} (${theme.base === 'dark'
+      ? `color-mix(in srgb, --foreground ${CHAT_CANVAS_MIX.dark}%, --background)`
+      : '--background'})`);
+
   const tokenColors = theme.tokenColors;
   if (tokenColors !== undefined) {
     if (!Array.isArray(tokenColors) || tokenColors.length < 12 || tokenColors.length > 16) {
@@ -554,11 +588,14 @@ function checkTerminalFile(path, expected) {
     : `not hex: ${notHex.join(', ')}`);
 
   if (expected) {
-    const { theme } = expected;
-    const editorSurface = theme.tokens['--editor-surface'];
+    const { theme, resolve } = expected;
+    // The terminal is painted inside the editor, so its background must be the very same shade
+    // as --editor-surface; one step darker brings back the half-pure-black look.
+    const editorSurface = resolve('--editor-surface');
     const foreground = theme.tokens['--foreground'];
     const primary = theme.tokens['--primary'];
-    record(terminal.background === editorSurface, `${label}: matches theme`, `background ${terminal.background} vs --editor-surface ${editorSurface}`);
+    const backgroundOnSurface = sameColor(parseColor(String(terminal.background ?? '').trim()), editorSurface);
+    record(backgroundOnSurface, `${label}: matches theme`, `background ${terminal.background} vs --editor-surface ${toHex(editorSurface)}`);
     record(terminal.foreground === foreground, `${label}: matches theme`, `foreground ${terminal.foreground} vs --foreground ${foreground}`);
     record(terminal.cursor === primary, `${label}: matches theme`, `cursor ${terminal.cursor} vs --primary ${primary}`);
     record(file.json.mode === theme.base, `${label}: matches theme`, `mode ${file.json.mode} vs base ${theme.base}`);
@@ -654,7 +691,7 @@ record(byBase.dark === 2 && byBase.light === 2, 'palettes: two dark and two ligh
 
 const terminalThemes = new Map();
 for (const entry of manifest?.terminalThemes ?? []) {
-  const result = checkTerminalFile(join(root, entry.path), { theme: themes.get(entry.id)?.theme });
+  const result = checkTerminalFile(join(root, entry.path), themes.get(entry.id) ?? null);
   if (result) {
     terminalThemes.set(entry.id, result);
   }

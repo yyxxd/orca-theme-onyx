@@ -3,7 +3,7 @@
   "base": "dark",
   "tokens": {
     "--background": "#191917",
-    "--editor-surface": "#171614",
+    "--editor-surface": "#242321",
     "--foreground": "#EDE9E2",
     "--card": "#1E1C1A",
     "--card-foreground": "#EDE9E2",

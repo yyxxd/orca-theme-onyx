@@ -61,6 +61,8 @@ Pick a theme for the dark slot and one for the light slot in **Settings → Appe
 - Colors only: the theme format has no wallpaper, so Onyx cannot add one.
 - Corner radius, shadows, blur, motion and fonts are outside the theme format and stay as Orca draws them.
 - Chat background is computed by Orca as `color-mix(foreground 5%, background)` and cannot be overridden by a theme, so the chat area looks about 5% lighter than the editor.
+- A terminal palette is read when Orca starts; switching one while it is running needs a restart before terminals repaint.
+- The divider between split terminal panes is Orca's own terminal setting, not something a theme can color.
 - Syntax highlighting ships as two sets, one per mode: the two dark themes share one and the two light themes share the other.
 
 ## Development

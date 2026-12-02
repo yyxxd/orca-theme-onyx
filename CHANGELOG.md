@@ -6,6 +6,8 @@ Dark surfaces rebuilt as one small-step ladder.
 
 - Obsidian and Ember no longer set their surfaces as unrelated swatches: page, editor, cards,
   sidebars and popovers each lift 3–6 levels above the surface below.
+- Inactive tabs share the tab bar's colour in both dark palettes, so the tab strip no longer grows
+  a darker block of its own.
 - The editor and its terminal palette sit only 3–4 levels above the page, which is close enough
   that the Markdown toolbar — painted as 84% page over the editor — no longer shows a dark band.
 - `scripts/check-themes.mjs` now checks those relationships instead of demanding that the editor

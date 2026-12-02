@@ -43,6 +43,22 @@ const THEME_TOKENS = new Set([
 
 // Only this token may be `transparent`; the rest must paint a color.
 const TRANSPARENT_TOKENS = new Set(['--chat-inline-code-border']);
+// Orca scores a few pairs with no backdrop under the surface (--accent, --sidebar-accent,
+// --worktree-sidebar-accent and the three accent-foregrounds), so a translucent surface there
+// fails and Orca drops both halves of the pair, leaving its own built-in color on screen.
+// Accent fills are opaque in this plugin; these tokens stay translucent because they are only
+// ever painted as washes that Orca composites over a surface it already knows.
+const TRANSLUCENT_ALLOWED = new Set([
+  '--border', '--floating-border', '--menu-separator', '--input',
+  '--sidebar-border', '--worktree-sidebar-border',
+  '--worktree-sidebar-active', '--worktree-sidebar-active-border',
+  '--host-badge',
+  '--chat-user-message', '--chat-inline-code', '--chat-inline-code-border',
+  '--chat-code-block', '--chat-selection',
+  '--editor-selection',
+  '--diff-added-background', '--diff-added-emphasis', '--diff-added-gutter',
+  '--diff-removed-background', '--diff-removed-emphasis', '--diff-removed-gutter',
+]);
 const REQUIRED_TOKENS = ['--background', '--foreground'];
 const TERMINAL_COLOR_KEYS = [
   'foreground', 'background', 'cursor', 'cursorAccent', 'selectionBackground',
@@ -425,6 +441,18 @@ function checkThemeFile(path) {
   record(badValues.length === 0, `${label}: color values`, badValues.length === 0
     ? 'every token is one fixed color'
     : badValues.join('; '));
+
+  // A translucent fill would be dropped together with its text color, so only washes may stay
+  // translucent; everything else has to paint an opaque surface.
+  const translucent = names
+    .filter((name) => !TRANSLUCENT_ALLOWED.has(name) && String(tokens[name]).trim().toLowerCase() !== 'transparent')
+    .filter((name) => {
+      const color = parseColor(tokens[name]);
+      return color !== null && color.a < 1;
+    });
+  record(translucent.length === 0, `${label}: opaque fills`, translucent.length === 0
+    ? 'every token Orca pairs without a backdrop is opaque'
+    : `translucent outside the wash list: ${translucent.join(', ')}`);
 
   // Contrast, including the tokens Orca derives for the chat and diff surfaces.
   const resolve = buildResolver(theme);

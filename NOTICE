@@ -1,0 +1,38 @@
+Onyx — app themes for Orca
+Copyright (C) 2026 yyxxd
+
+================================================================================
+1. WHAT THIS PROJECT IS
+================================================================================
+
+Onyx is an unofficial port of the color values of Obsidian Prism to Orca's app
+theme format. It is not affiliated with, endorsed by, or sponsored by Obsidian
+Prism, its author, or Orca.
+
+================================================================================
+2. UPSTREAM WORK
+================================================================================
+
+  Project:  Obsidian Prism (黑曜棱镜)
+  Author:   RMvdesi (https://github.com/RMvdesi)
+  Source:   https://github.com/RMvdesi/obsidian-prism
+  Version:  1.0.8-beta.5
+  License:  GPL-3.0-only
+
+What was used from the upstream project: only its color values — the hex and
+rgba numbers from its palette definitions. No CSS, JavaScript, or any other
+source code from Obsidian Prism is copied, adapted, translated, or
+redistributed in this repository. The four palette sources were re-expressed as
+Orca theme tokens by hand.
+
+================================================================================
+3. LICENSE AND DERIVATIVE WORK
+================================================================================
+
+Onyx is a derivative work of a GPL-3.0-only project, so this repository is
+licensed as a whole under the GNU General Public License version 3
+(GPL-3.0-only). The full license text is in LICENSE.
+
+This project is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.

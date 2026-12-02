@@ -1,12 +1,20 @@
 简体中文 · [English](README.md)
 
+<p align="center">
+  <img src="./assets/readme/hero-zh.png" width="100%" alt="Onyx — Orca 四套校色主题（深空黑曜、暖炭玄岩、白昼冷晶、暖白画册）及同名终端配色">
+</p>
+
 # Onyx
 
-一个 Orca 主题包：四套配色，两深两浅，每套都配一份同名终端调色板。
+一个纯数据 Orca 主题包：四套配色，两深两浅，每套都配一份同名终端调色板。
 
 配色是非官方移植，数值来自 Obsidian Prism。
 
 ## 四套主题
+
+<p align="center">
+  <img src="./assets/readme/palette-overview-zh.svg" width="100%" alt="深空黑曜、暖炭玄岩、白昼冷晶、暖白画册四套配色色卡对比">
+</p>
 
 ### Onyx Obsidian · 深空黑曜
 

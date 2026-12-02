@@ -1,0 +1,67 @@
+简体中文 · [English](README.md)
+
+# Onyx
+
+一个 Orca 主题包：四套配色，两深两浅，每套都配一份同名终端调色板。
+
+配色是非官方移植，数值来自 Obsidian Prism。
+
+## 四套主题
+
+### Onyx Obsidian · 深空黑曜
+
+![Onyx Obsidian](assets/screenshots/obsidian-dark.png)
+
+冷调近黑，长时间阅读不刺眼。
+
+画布 `#111114` · 侧栏 `#17171B` · 强调色 `#669DF6`
+
+### Onyx Ember · 暖炭玄岩
+
+![Onyx Ember](assets/screenshots/ember-dark.png)
+
+暖炭灰底配陶土橙，像灯下的纸页而不是蓝屏。
+
+画布 `#191917` · 侧栏 `#1F1E1B` · 强调色 `#D97757`
+
+### Onyx Crystal · 白昼冷晶
+
+![Onyx Crystal](assets/screenshots/crystal-light.png)
+
+冷白偏蓝，界面干净透亮。
+
+画布 `#F7F9FC` · 侧栏 `#E8EEF6` · 强调色 `#2563EB`
+
+### Onyx Alabaster · 暖白画册
+
+![Onyx Alabaster](assets/screenshots/alabaster-light.png)
+
+纸白偏暖，配赭红强调色，像画册内页。
+
+画布 `#F8F6F1` · 侧栏 `#EBE6DC` · 强调色 `#B04A28`
+
+## 安装
+
+**设置 → 插件 → 从 Git URL 安装**，填 `yyxxd/orca-theme-onyx`；也可以克隆仓库后安装这个文件夹。Onyx 是纯数据插件，只有配色数值、没有代码，加载不需要授权。需要 Orca 1.4.246 或更新版本。
+
+## 使用
+
+在**设置 → 外观**里，深色槽位和浅色槽位各选一套主题。打开**匹配终端**，聊天配色也会跟随该主题的终端调色板。编辑器主题可以单独选成同名主题。
+
+## 局限
+
+- 只能改颜色：主题格式不支持壁纸，所以 Onyx 也加不了。
+- 圆角、阴影、模糊、动效和字体不在主题格式范围内，保持 Orca 原本的样式。
+- 代码高亮按深/浅各一套：两套深色主题共用一套，两套浅色主题共用另一套。
+
+## 开发
+
+Onyx 是纯数据插件：`orca-plugin.json`、`themes/*.json` 和 `terminal/*.json`，没有构建步骤。
+
+本地调试运行 `orca plugin dev load .`，改动即时生效；提交前跑 `orca plugin validate .` 和 `node scripts/check-themes.mjs`。
+
+改配色只需编辑 `themes/*.json`；新增配色记得同时加同名 `terminal/*.json`，否则「匹配终端」会不同步。
+
+## 许可与署名
+
+Onyx 以 GPL-3.0-only 发布，详见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。色值来自 RMvdesi 的 Obsidian Prism 1.0.8-beta.5（<https://github.com/RMvdesi/obsidian-prism>，GPL-3.0），只取了配色数值，没有复制该项目代码。Onyx 与 Obsidian Prism 及 Orca 官方均无隶属关系。

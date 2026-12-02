@@ -1,0 +1,38 @@
+{
+  "manifestVersion": 2,
+  "id": "onyx",
+  "name": "Onyx",
+  "version": "0.1.0",
+  "description": "A dark and light app theme suite for Orca: Obsidian, Ember, Crystal and Alabaster.",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/yyxxd/orca-theme-onyx",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "obsidian-dark",
+        "title": "Onyx Obsidian",
+        "path": "themes/obsidian-dark.json"
+      },
+      {
+        "id": "ember-dark",
+        "title": "Onyx Ember",
+        "path": "themes/ember-dark.json"
+      },
+      {
+        "id": "crystal-light",
+        "title": "Onyx Crystal",
+        "path": "themes/crystal-light.json"
+      },
+      {
+        "id": "alabaster-light",
+        "title": "Onyx Alabaster",
+        "path": "themes/alabaster-light.json"
+      }
+    ]
+  },
+  "capabilities": []
+}

@@ -15,7 +15,7 @@ The colors are an unofficial port of Obsidian Prism's palette values.
 
 Cool near-black, easy on the eyes through long reading sessions.
 
-Canvas `#111114` · Sidebar `#17171B` · Accent `#669DF6`
+Canvas `#14141A` · Sidebar `#202027` · Accent `#669DF6`
 
 ### Onyx Ember
 
@@ -23,7 +23,7 @@ Canvas `#111114` · Sidebar `#17171B` · Accent `#669DF6`
 
 Warm charcoal with a terracotta accent — a lamp-lit page rather than a blue screen.
 
-Canvas `#191917` · Sidebar `#1F1E1B` · Accent `#D97757`
+Canvas `#1A1916` · Sidebar `#262320` · Accent `#D97757`
 
 ### Onyx Crystal
 

@@ -5,6 +5,10 @@
 // a token that fails is dropped and the built-in color shows through instead. This script
 // reproduces those rules offline so a broken palette fails here instead of in the app.
 //
+// Beyond single colors, it checks how the surfaces relate: the page, the editor, cards, sidebars
+// and popovers are one ladder of small steps, and the Markdown toolbar is painted from the two
+// lowest rungs, so a wide gap there is visible as a band even though every token is valid.
+//
 // Node 20+, no dependencies. Run from the repository root: `node scripts/check-themes.mjs`.
 
 import { readFileSync, statSync } from 'node:fs';
@@ -74,9 +78,12 @@ const MIN_TOKEN_COLOR_CONTRAST = 3;
 // by design, so it only has to stay distinguishable. Its floor is 1.05 rather than a rounder
 // number because terminal palettes keep ANSI black deliberately close to the background (Dracula
 // and One Dark both do) to paint dimmed, near-hidden text; the old 1.2 was a local guess and it
-// pushed the palette away from the upstream colors as soon as the surface matched the chat
-// canvas. brightBlack and the other 14 slots keep the floors they had.
+// pushed the palette away from the upstream colors. brightBlack and the other 14 slots keep the
+// floors they had.
 const ANSI_MIN_CONTRAST = { black: 1.05, brightBlack: 1.5 };
+
+// A version the plugin can actually ship, and the one Orca shows in Settings.
+const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 // Orca's derived tokens: what it fills in when a theme leaves one out. Kept here so the
 // contrast of an omitted token is still checked against the color the app will paint.
@@ -282,6 +289,31 @@ function sameColor(first, second, tolerance = 0) {
     && CHANNELS.every((channel) => Math.abs(first[channel] - second[channel]) <= tolerance);
 }
 
+/**
+ * How light a surface is, in 0-255 levels: the mean of its three channels.
+ *
+ * This is the step size the palette ladder is built on — one "level" is one 8-bit step of ink.
+ */
+function level(color) {
+  return CHANNELS.reduce((sum, channel) => sum + clampChannel(color[channel]), 0) / CHANNELS.length;
+}
+
+/**
+ * Records that `upper` sits `min`-`max` levels above `lower` on the channel-mean ladder, and that
+ * it really is above it. A negative gap fails even when `min` would allow it.
+ */
+function checkStep(label, upper, lower, min, max, resolve) {
+  const upperColor = resolve(upper);
+  const lowerColor = resolve(lower);
+  if (!upperColor || !lowerColor) {
+    record(false, `${label}: ${upper} above ${lower}`, 'one of the two surfaces is missing');
+    return;
+  }
+  const gap = level(upperColor) - level(lowerColor);
+  record(gap >= min && gap <= max, `${label}: ${upper} above ${lower}`,
+    `${toHex(upperColor)} is ${gap.toFixed(1)} levels above ${toHex(lowerColor)} (needs ${min}-${max})`);
+}
+
 /** Paints `top` over `bottom`, the way a semi-transparent wash ends up on screen. */
 function over(top, bottom) {
   if (top.a >= 1) {
@@ -485,19 +517,66 @@ function checkThemeFile(path) {
       `${ratio.toFixed(2)}:1 (needs ${min}:1)`);
   }
 
-  // Orca paints the chat canvas as color-mix(in srgb, --foreground 5%, --background) on dark
-  // themes and leaves it at --background on light ones, so the chat reads a touch lighter than
-  // the page. The editor and the terminal have to land on that same shade: once --editor-surface
-  // is darker than the canvas, code and shell stay pure black beside a softly lit chat and the
-  // window looks like two themes at once. A dark theme is allowed one 8-bit step of rounding.
-  const editorSurface = resolve('--editor-surface');
-  const chatCanvas = resolve('--chat-canvas');
-  const aligned = sameColor(editorSurface, chatCanvas, theme.base === 'dark' ? 1 : 0);
-  record(aligned, `${label}: editor surface on the chat canvas`, aligned
-    ? `--editor-surface ${toHex(editorSurface)} is the canvas Orca paints (${toHex(chatCanvas)})`
-    : `--editor-surface ${toHex(editorSurface)} is not the chat canvas ${toHex(chatCanvas)} (${theme.base === 'dark'
-      ? `color-mix(in srgb, --foreground ${CHAT_CANVAS_MIX.dark}%, --background)`
-      : '--background'})`);
+  // Orca does not paint these surfaces as independent swatches; they are a ladder, and the gap
+  // between neighbouring rungs is what the eye reads. The Markdown toolbar fixes the bottom of
+  // it: it is painted as color-mix(--background 84%, editor 16%) over the editor, so --editor-surface
+  // may only clear --background by 2-6 levels — a wider gap turns that blend into a dark band
+  // across the editor's top edge. Everything above the editor moves in 2-8 level steps, a shade
+  // the eye reads as "resting on top" without becoming a stripe.
+  if (theme.base === 'dark') {
+    // One direction only: page < editor < card <= sidebar < popover. Cards and the sidebar are
+    // peers and may sit level, but no surface may be darker than the one under it, or panels read
+    // as holes punched in the window instead of layers resting on it.
+    const page = resolve('--background');
+    const editor = resolve('--editor-surface');
+    const card = resolve('--card');
+    const sidebar = resolve('--sidebar');
+    const popover = resolve('--popover');
+    const rungs = [
+      ['--background', page], ['--editor-surface', editor], ['--card', card],
+      ['--sidebar', sidebar], ['--popover', popover],
+    ];
+    const outOfOrder = [];
+    for (let index = 1; index < rungs.length; index += 1) {
+      const [name, color] = rungs[index];
+      const [belowName, below] = rungs[index - 1];
+      if (!color || !below) {
+        continue;
+      }
+      const gap = level(color) - level(below);
+      const peers = belowName === '--card' && name === '--sidebar';
+      if (gap < 0 || (gap === 0 && !peers)) {
+        outOfOrder.push(`${name} ${toHex(color)} is not above ${belowName} ${toHex(below)}`);
+      }
+    }
+    record(outOfOrder.length === 0, `${label}: surface ladder order`, outOfOrder.length === 0
+      ? 'background < editor-surface < card <= sidebar < popover'
+      : outOfOrder.join('; '));
+
+    // The editor clears the page by 2-6 levels only: enough to separate code from the page, close
+    // enough that the toolbar blend above stays within 4 levels of the editor and shows no band.
+    checkStep(label, '--editor-surface', '--background', 2, 6, resolve);
+    // Neighbours above it step 2-8: cards over the editor, the sidebar over the cards.
+    checkStep(label, '--card', '--editor-surface', 2, 8, resolve);
+    checkStep(label, '--sidebar', '--card', 2, 8, resolve);
+    // A popover floats over the sidebar, one rung above it; only a palette that drops the sidebar
+    // back to the card's level takes its step from the card instead.
+    const overSidebar = sidebar && card && level(sidebar) >= level(card);
+    checkStep(label, '--popover', overSidebar ? '--sidebar' : '--card', 2, 8, resolve);
+  } else {
+    // A light page cannot afford a second layer of ink, so the editor stays exactly on the page
+    // color — the toolbar blend disappears completely — and the sidebar presses one rung *down*
+    // instead, below the page. The band is 6-18 levels: under 6 the sidebar loses its edge against
+    // panels, over 18 it turns into a gray block beside white content. Warm paper (Alabaster,
+    // 16.7) needs the deeper end to separate its off-white page from white cards, while cool white
+    // (Crystal, 10.7) separates on hue alone and cannot afford the ink.
+    const editorSurface = resolve('--editor-surface');
+    const background = resolve('--background');
+    const onPage = sameColor(editorSurface, background);
+    record(onPage, `${label}: editor surface on the page`,
+      `--editor-surface ${toHex(editorSurface)} vs --background ${toHex(background)}`);
+    checkStep(label, '--background', '--sidebar', 6, 18, resolve);
+  }
 
   const tokenColors = theme.tokenColors;
   if (tokenColors !== undefined) {
@@ -630,7 +709,6 @@ function checkManifest() {
     manifestVersion: 2,
     id: 'onyx',
     name: 'Onyx',
-    version: '0.1.0',
     execution: 'data',
     license: 'GPL-3.0-only',
     repository: 'https://github.com/yyxxd/orca-theme-onyx',
@@ -638,6 +716,22 @@ function checkManifest() {
   for (const [field, value] of Object.entries(expectedFields)) {
     record(manifest[field] === value, `manifest: ${field}`, `${JSON.stringify(manifest[field])}${manifest[field] === value ? '' : ` (expected ${JSON.stringify(value)})`}`);
   }
+  record(SEMVER.test(String(manifest.version)), 'manifest: version', `${JSON.stringify(manifest.version)}${SEMVER.test(String(manifest.version)) ? '' : ' is not a semver version'}`);
+
+  // The version Orca shows has to be the version the changelog calls current, otherwise a release
+  // ships with notes filed under a number nobody can find.
+  let changelogVersion = null;
+  try {
+    const changelog = readFileSync(join(root, 'CHANGELOG.md'), 'utf8');
+    changelogVersion = /^##\s+(\S+)/m.exec(changelog)?.[1] ?? null;
+  } catch (error) {
+    record(false, 'manifest: version matches changelog', `CHANGELOG.md: ${error.message}`);
+  }
+  if (changelogVersion !== null) {
+    record(manifest.version === changelogVersion, 'manifest: version matches changelog',
+      `${JSON.stringify(manifest.version)} vs ${JSON.stringify(changelogVersion)} at the top of CHANGELOG.md`);
+  }
+
   record(manifest.publisher === undefined, 'manifest: publisher', manifest.publisher === undefined
     ? 'omitted, so Orca names the publisher after the repository owner'
     : 'deprecated since Orca 1.4.246; leave it out');

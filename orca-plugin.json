@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "onyx",
   "name": "Onyx",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "A dark and light app theme suite for Orca: Obsidian, Ember, Crystal and Alabaster.",
   "license": "GPL-3.0-only",
   "repository": "https://github.com/yyxxd/orca-theme-onyx",

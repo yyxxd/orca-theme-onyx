@@ -13,7 +13,8 @@ The colors are an unofficial port of Obsidian Prism's palette values.
 
 ![Onyx Obsidian](assets/screenshots/obsidian-dark.png)
 
-Cool near-black, easy on the eyes through long reading sessions.
+Cool near-black with a cobalt-blue accent, soft on the eyes. Best for long coding
+sessions, late-night work, or anyone who prefers a cool-toned workspace.
 
 Canvas `#14141A` · Sidebar `#202027` · Accent `#669DF6`
 
@@ -21,7 +22,9 @@ Canvas `#14141A` · Sidebar `#202027` · Accent `#669DF6`
 
 ![Onyx Ember](assets/screenshots/ember-dark.png)
 
-Warm charcoal with a terracotta accent — a lamp-lit page rather than a blue screen.
+Warm charcoal with a terracotta accent — like a lamp-lit page rather than a blue
+screen. Best for evening work under warm lighting or anyone wanting a low-blue,
+cozy feel.
 
 Canvas `#1A1916` · Sidebar `#262320` · Accent `#D97757`
 
@@ -29,7 +32,8 @@ Canvas `#1A1916` · Sidebar `#262320` · Accent `#D97757`
 
 ![Onyx Crystal](assets/screenshots/crystal-light.png)
 
-Cool white with a saturated blue accent, crisp and bright.
+Cool white with a saturated blue accent, crisp and bright. Best for well-lit
+daytime workspaces or anyone who likes high-contrast clarity.
 
 Canvas `#F7F9FC` · Sidebar `#E8EEF6` · Accent `#2563EB`
 
@@ -37,7 +41,8 @@ Canvas `#F7F9FC` · Sidebar `#E8EEF6` · Accent `#2563EB`
 
 ![Onyx Alabaster](assets/screenshots/alabaster-light.png)
 
-Warm paper white with a burnt sienna accent, like a printed art book.
+Warm paper white with a burnt sienna accent, like a printed art book. Best for
+daytime reading and writing when pure white feels too harsh.
 
 Canvas `#F8F6F1` · Sidebar `#EBE6DC` · Accent `#B04A28`
 
@@ -60,6 +65,9 @@ same name.
 - Colors only: the theme format has no wallpaper, so Onyx cannot add one.
 - Corner radius, shadows, blur, motion and fonts are outside the theme format and
   stay as Orca draws them.
+- Chat background is computed by Orca as `color-mix(foreground 5%, background)`
+  and cannot be overridden by a theme, so the chat area looks about 5% lighter
+  than the editor.
 - Syntax highlighting ships as two sets, one per mode: the two dark themes share
   one and the two light themes share the other.
 

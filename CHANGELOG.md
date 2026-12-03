@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 — 2026-12-03
+
+- The manifest description now says what the pack contains and that it is data only, instead of
+  one thin line, so the plugin page explains itself before anyone installs.
+
 ## 0.1.3 — 2026-12-03
 
 - The plugin page now has an icon, a cover and four screenshots, declared in the manifest so

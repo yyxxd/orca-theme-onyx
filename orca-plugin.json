@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "onyx",
   "name": "Onyx",
-  "version": "0.1.3",
-  "description": "A dark and light app theme suite for Orca: Obsidian, Ember, Crystal and Alabaster.",
+  "version": "0.1.4",
+  "description": "A dark and light theme suite for Orca: Obsidian and Ember for the dark slot, Crystal and Alabaster for the light one, each paired with a matching terminal palette. Colours are an unofficial port of Obsidian Prism’s palette values. Data only — no code, so loading it needs no approval.",
   "license": "GPL-3.0-only",
   "repository": "https://github.com/yyxxd/orca-theme-onyx",
   "engines": {

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 — 2026-12-03
+
+- The plugin page now has an icon, a cover and four screenshots, declared in the manifest so
+  Orca can show them wherever Onyx is installed from.
+
 ## 0.1.2 — 2026-12-03
 
 Dark surfaces rebuilt as one small-step ladder.

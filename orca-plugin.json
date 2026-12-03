@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "onyx",
   "name": "Onyx",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "A dark and light app theme suite for Orca: Obsidian, Ember, Crystal and Alabaster.",
   "license": "GPL-3.0-only",
   "repository": "https://github.com/yyxxd/orca-theme-onyx",
@@ -56,5 +56,36 @@
       }
     ]
   },
-  "capabilities": []
+  "capabilities": [],
+  "icon": "assets/plugin/icon.png",
+  "cover": {
+    "path": "assets/plugin/cover.png",
+    "alt": "Onyx: four calibrated palettes — Obsidian and Ember dark, Crystal and Alabaster light — over a faceted glass prism"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshots/obsidian-dark.png",
+      "alt": "Onyx Obsidian on a Markdown editor with the Orca sidebar and file panel",
+      "caption": "Obsidian — Markdown editor",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshots/ember-dark.png",
+      "alt": "Onyx Ember on the same Markdown editor",
+      "caption": "Ember — Markdown editor",
+      "theme": "dark"
+    },
+    {
+      "path": "assets/screenshots/crystal-light.png",
+      "alt": "Onyx Crystal on a light Markdown editor",
+      "caption": "Crystal — Markdown editor",
+      "theme": "light"
+    },
+    {
+      "path": "assets/screenshots/alabaster-light.png",
+      "alt": "Onyx Alabaster on a warm light Markdown editor",
+      "caption": "Alabaster — Markdown editor",
+      "theme": "light"
+    }
+  ]
 }
